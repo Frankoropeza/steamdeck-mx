@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categorias } from '@/config/site';
+import { anclaDe } from '@/lib/anclas';
+interface Props { guia: CollectionEntry<'guias'> }
+const { guia } = Astro.props;
+const d = guia.data;
+const fecha = (d.updatedDate ?? d.pubDate).toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<li class="tarjeta">
+  <span class="cat">{categorias[d.categoria].nombre}</span>
+  <h3><a href={`/guias/${guia.id}/`}>{anclaDe(d.title)}</a></h3>
+  <p>{d.description}</p>
+  <span class="fecha">Actualizada el {fecha}</span>
+</li>

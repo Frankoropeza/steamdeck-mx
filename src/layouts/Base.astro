@@ -1,0 +1,57 @@
+---
+import '@/styles/global.css';
+import { site } from '@/config/site';
+import { fitTitle, fitDescription, urlAbsoluta } from '@/lib/seo';
+import Encabezado from '@/components/Encabezado.astro';
+import Pie from '@/components/Pie.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta canónica con barra final, p. ej. «/guias/comprar-steam-deck-en-mexico/». */
+  path: string;
+  tipo?: 'website' | 'article';
+  jsonLd?: Array<Record<string, unknown>>;
+  noindex?: boolean;
+  publicado?: Date;
+  actualizado?: Date;
+}
+
+const { title, description, path, tipo = 'website', jsonLd = [], noindex = false, publicado, actualizado } = Astro.props;
+const titulo = fitTitle(title);
+const desc = fitDescription(description);
+const canonical = urlAbsoluta(path);
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={desc} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#14161c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    {tipo === 'article' && publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+    {tipo === 'article' && actualizado && <meta property="article:modified_time" content={actualizado.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={desc} />
+    {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <Encabezado />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

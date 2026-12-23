@@ -1,0 +1,31 @@
+---
+import { site, categorias } from '@/config/site';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor">
+    <div class="cols">
+      <div>
+        <p><strong>{site.name}</strong><br />{site.tagline}.</p>
+        <p>Guías escritas y revisadas por el {site.editor.replace('Equipo editorial de ', 'equipo editorial de ')}. Sin reseñas patrocinadas ni enlaces de afiliados.</p>
+      </div>
+      <div>
+        <p><strong>Guías por tema</strong></p>
+        <ul>
+          {Object.entries(categorias).map(([clave, c]) => (
+            <li><a href={`/guias/#${clave}`}>{c.nombre}: {c.descripcion.replace(/\.$/, '')}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p><strong>Sitio</strong></p>
+        <ul>
+          <li><a href="/guias/">Guías de Steam Deck</a></li>
+          <li><a href="/acerca/">Acerca del sitio e independencia editorial</a></li>
+          <li><a href="/aviso-legal/">Aviso legal y de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">{site.avisoMarcas} © {anio} {site.name}.</p>
+  </div>
+</footer>

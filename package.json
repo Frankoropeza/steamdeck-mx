@@ -1,0 +1,28 @@
+{
+  "name": "steamdeck-mx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "postbuild": "node scripts/build-id.mjs && node scripts/check-anclas.mjs && node scripts/check-metas.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "domutils": "^4.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

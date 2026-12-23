@@ -1,0 +1,24 @@
+---
+import { site, navegacion } from '@/config/site';
+const actual = Astro.url.pathname;
+const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+---
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label={`${site.name}, inicio`}>
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#262a33"/>
+        <rect x="10" y="20" width="44" height="24" rx="8" fill="none" stroke="#f6f4ef" stroke-width="3"/>
+        <circle cx="21" cy="32" r="4" fill="#e4572e"/>
+        <circle cx="43" cy="32" r="4" fill="#e4572e"/>
+        <rect x="28" y="30" width="8" height="4" rx="2" fill="#f6f4ef"/>
+      </svg>
+      <span>{site.name}</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      {navegacion.map((n) => (
+        <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a>
+      ))}
+    </nav>
+  </div>
+</header>

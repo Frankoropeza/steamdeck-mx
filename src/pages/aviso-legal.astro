@@ -1,0 +1,43 @@
+---
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import { site } from '@/config/site';
+import { jsonLdBreadcrumbs } from '@/lib/seo';
+
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Aviso legal', href: '/aviso-legal/' }
+];
+---
+<Base
+  title="Aviso legal y de privacidad | steamdeck.mx"
+  description="Aviso legal de steamdeck.mx: marcas de terceros, alcance de las guías, ausencia de rastreadores y cookies, y responsabilidad sobre la información publicada."
+  path="/aviso-legal/"
+  jsonLd={[jsonLdBreadcrumbs(migas)]}
+>
+  <div class="contenedor">
+    <Migas migas={migas} />
+  </div>
+  <section class="cabecera-articulo">
+    <div class="contenedor">
+      <h1>Aviso legal y de privacidad</h1>
+    </div>
+  </section>
+  <article class="articulo">
+    <div class="contenedor texto">
+      <h2>Marcas de terceros</h2>
+      <p>{site.avisoMarcas} Las menciones a otras marcas, productos o servicios son únicamente descriptivas y pertenecen a sus respectivos titulares.</p>
+
+      <h2>Alcance de la información</h2>
+      <p>Las guías son orientación general basada en documentación pública y pruebas propias. No sustituyen la documentación oficial ni el soporte del fabricante. Antes de comprar, importar o modificar un equipo, verifica los datos señalados en cada guía: pueden cambiar sin aviso.</p>
+      <p>No nos hacemos responsables de daños derivados de aplicar procedimientos descritos aquí fuera de lo que indica la documentación oficial. Cualquier intervención en el hardware la haces bajo tu responsabilidad y puede afectar la garantía.</p>
+
+      <h2>Privacidad</h2>
+      <p>Este sitio es estático. No usa cookies propias, no tiene formularios ni cuentas de usuario y no instala rastreadores de terceros. El servidor que lo publica puede registrar datos técnicos de conexión (dirección IP, agente de usuario) según sus propias políticas.</p>
+      <p>Si en el futuro se incorpora analítica o un canal de contacto, este aviso se actualizará antes de activarlos.</p>
+
+      <h2>Responsable</h2>
+      <p>La identidad del responsable de este sitio y su canal de contacto se publicarán en esta página en cuanto queden definidos.</p>
+    </div>
+  </article>
+</Base>

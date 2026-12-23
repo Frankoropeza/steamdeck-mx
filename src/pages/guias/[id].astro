@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import Faq from '@/components/Faq.astro';
+import TarjetaGuia from '@/components/TarjetaGuia.astro';
+import { site, categorias } from '@/config/site';
+import { anclaDe } from '@/lib/anclas';
+import { jsonLdArticulo, jsonLdBreadcrumbs, jsonLdFaq } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const guias = await getCollection('guias', (g) => !g.data.borrador);
+  return guias.map((guia) => ({ params: { id: guia.id }, props: { guia } }));
+}
+
+const { guia } = Astro.props;
+const d = guia.data;
+const { Content } = await render(guia);
+const path = `/guias/${guia.id}/`;
+const cat = categorias[d.categoria];
+
+const todas = (await getCollection('guias', (g) => !g.data.borrador && g.id !== guia.id)).sort((a, b) => a.data.orden - b.data.orden);
+const relacionadas = [
+  ...todas.filter((g) => g.data.categoria === d.categoria),
+  ...todas.filter((g) => g.data.categoria !== d.categoria)
+].slice(0, 3);
+
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Guías', href: '/guias/' },
+  { nombre: anclaDe(d.title), href: path }
+];
+const fmt = (f: Date) => f.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const jsonLd = [
+  jsonLdBreadcrumbs(migas),
+  jsonLdArticulo({ titulo: d.title, descripcion: d.description, path, publicado: d.pubDate, actualizado: d.updatedDate, seccion: cat.nombre, keywords: d.keywords }),
+  ...(d.faqs.length ? [jsonLdFaq(d.faqs)] : [])
+];
+---
+<Base title={`${d.title} | ${site.name}`} description={d.description} path={path} tipo="article" jsonLd={jsonLd} publicado={d.pubDate} actualizado={d.updatedDate}>
+  <div class="contenedor">
+    <Migas migas={migas} />
+  </div>
+  <header class="cabecera-articulo">
+    <div class="contenedor">
+      <span class="cat">{cat.nombre}</span>
+      <h1>{d.title}</h1>
+      <p class="resumen texto">{d.description}</p>
+      <p class="meta">
+        <span>Publicada el {fmt(d.pubDate)}</span>
+        {d.updatedDate && <span>Actualizada el {fmt(d.updatedDate)}</span>}
+        <span>Revisada el {fmt(d.revisado)}</span>
+      </p>
+    </div>
+  </header>
+
+  <article class="articulo">
+    <div class="contenedor texto">
+      <Content />
+
+      {d.verificar.length > 0 && (
+        <aside class="aviso" aria-labelledby="verificar">
+          <h2 id="verificar">Antes de decidir, comprueba</h2>
+          <ul>
+            {d.verificar.map((v) => <li>{v}</li>)}
+          </ul>
+        </aside>
+      )}
+
+      <section class="fuentes" aria-labelledby="fuentes">
+        <h2 id="fuentes">Fuentes</h2>
+        <ol>
+          {d.fuentes.map((f) => (
+            <li><a href={f.url} rel="noopener external" target="_blank">{f.titulo}</a></li>
+          ))}
+        </ol>
+      </section>
+
+      <Faq faqs={d.faqs} />
+
+      <p class="aviso-marcas">{site.avisoMarcas}</p>
+    </div>
+  </article>
+
+  {relacionadas.length > 0 && (
+    <section class="relacionadas" aria-labelledby="relacionadas">
+      <div class="contenedor">
+        <h2 id="relacionadas">Guías relacionadas</h2>
+        <ul class="rejilla">
+          {relacionadas.map((g) => <TarjetaGuia guia={g} />)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>

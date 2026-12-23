@@ -1,0 +1,64 @@
+# steamdeck.mx — build + deploy a GitHub Pages.
+# PUBLISHER ÚNICO = GitHub Pages (el DNS en Cloudflare ya apunta a
+# frankoropeza.github.io; public/CNAME reclama el dominio). No crear
+# proyecto en Cloudflare Pages: un dominio = un publisher.
+#
+# Régimen de ahorro de minutos (CLAUDE.md global): si el monitor marca
+# VIGILAR o RIESGO, el commit lleva [skip ci] y el deploy sale desde la Mac.
+name: Build y deploy (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Sellar build-id
+        run: echo "${GITHUB_SHA}" > dist/build-id.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      # El gate real: el DOMINIO debe servir este commit, no solo el artefacto.
+      - name: Verificar que steamdeck.mx sirve este commit
+        run: |
+          for i in $(seq 1 20); do
+            sleep 15
+            LIVE=$(curl -fsSL --max-time 15 "https://steamdeck.mx/build-id.txt?cb=${RANDOM}${i}" 2>/dev/null | tr -d '[:space:]' || echo "")
+            if [ "$LIVE" = "${{ github.sha }}" ]; then
+              echo "OK - steamdeck.mx sirve ${GITHUB_SHA:0:12}"
+              exit 0
+            fi
+            echo "intento $i/20 - dominio devuelve '${LIVE:0:12}', esperado '${GITHUB_SHA:0:12}'"
+          done
+          echo "::error::steamdeck.mx NO sirve este build tras 5 min."
+          exit 1

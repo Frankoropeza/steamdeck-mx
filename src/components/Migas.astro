@@ -1,0 +1,14 @@
+---
+import type { Miga } from '@/lib/seo';
+interface Props { migas: Miga[] }
+const { migas } = Astro.props;
+---
+<nav class="migas" aria-label="Ruta de navegación">
+  <ol>
+    {migas.map((m, i) => (
+      <li>
+        {i < migas.length - 1 ? <a href={m.href}>{m.nombre}</a> : <span aria-current="page">{m.nombre}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
