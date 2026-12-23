@@ -2,7 +2,7 @@
 title: "Accesorios para Steam Deck que sí valen la pena"
 description: "Accesorios que mejoran una Steam Deck y cuáles sobran: dock o hub USB-C, cargador de 45 W, microSD, protector, estuche, control y audífonos."
 categoria: accesorios
-orden: 4
+orden: 23
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["accesorios Steam Deck", "dock Steam Deck", "cargador Steam Deck 45 W", "hub USB-C Steam Deck"]

@@ -2,7 +2,7 @@
 title: "MicroSD para Steam Deck: cuál elegir y cómo instalarla"
 description: "Qué microSD comprar para Steam Deck (UHS-I, clase A2, capacidad), cómo formatearla desde SteamOS y cómo mover juegos entre la tarjeta y el disco interno."
 categoria: accesorios
-orden: 5
+orden: 24
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["microSD Steam Deck", "mejor microSD Steam Deck", "formatear microSD Steam Deck", "ampliar almacenamiento Steam Deck"]

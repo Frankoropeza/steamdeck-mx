@@ -2,7 +2,6 @@
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
 import { site } from '@/config/site';
-import { jsonLdBreadcrumbs } from '@/lib/seo';
 
 const migas = [
   { nombre: 'Inicio', href: '/' },
@@ -13,7 +12,7 @@ const migas = [
   title="Acerca de steamdeck.mx: sitio independiente de guías"
   description="Quién escribe steamdeck.mx, cómo se revisan las guías, qué no hacemos (afiliados, reseñas pagadas) y por qué no somos Valve ni la representamos."
   path="/acerca/"
-  jsonLd={[jsonLdBreadcrumbs(migas)]}
+  migas={migas}
 >
   <div class="contenedor">
     <Migas migas={migas} />
@@ -21,7 +20,7 @@ const migas = [
   <section class="cabecera-articulo">
     <div class="contenedor">
       <h1>Acerca del sitio</h1>
-      <p class="resumen texto">{site.name} publica guías en español de México sobre Steam Deck. Es un proyecto editorial independiente.</p>
+      <p class="resumen texto">{site.name} publica guías en español de México sobre juegos y gaming en Steam Deck: qué jugar, cómo jugar mejor y cómo conseguir consola y juegos desde aquí. Es un proyecto editorial independiente.</p>
     </div>
   </section>
   <article class="articulo">
@@ -32,7 +31,7 @@ const migas = [
 
       <h2>Cómo se escriben las guías</h2>
       <ul>
-        <li>Partimos de la documentación oficial de Valve (steamdeck.com y help.steampowered.com) y de pruebas en una consola.</li>
+        <li>Partimos de la documentación oficial de Valve (steamdeck.com y help.steampowered.com), de las fichas de cada juego en Steam y de pruebas en una consola.</li>
         <li>Cada guía declara su fecha de revisión y lista las fuentes al pie.</li>
         <li>Lo que cambia con el tiempo (disponibilidad en México, precios, versiones de SteamOS) no se afirma como fijo: va en el bloque «Antes de decidir, comprueba».</li>
         <li>No inventamos cifras. Si un dato no se puede verificar, se omite o se señala como pendiente.</li>
@@ -42,7 +41,7 @@ const migas = [
       <p>Si encuentras un error, el canal de contacto se publicará en esta página en cuanto esté definido. Mientras tanto, las guías se revisan de forma periódica y la fecha de revisión visible en cada una refleja el último repaso.</p>
 
       <h2>Qué sigue</h2>
-      <p>El sitio arranca con guías de compra, configuración, accesorios, juegos y soporte. Las siguientes entradas se eligen por lo que más preguntan quienes compran una Steam Deck desde México.</p>
+      <p>El sitio arranca con guías de juegos, rendimiento, controles, compra, configuración, accesorios y soporte. Las siguientes entradas se eligen por lo que más preguntan quienes juegan en Steam Deck desde México.</p>
     </div>
   </article>
 </Base>

@@ -2,7 +2,7 @@
 title: "Problemas comunes de Steam Deck y cómo resolverlos"
 description: "Soluciones a fallos frecuentes de Steam Deck: no enciende, se queda en el logo, actualización atascada, drift en los sticks, no carga y pantalla negra."
 categoria: soporte
-orden: 7
+orden: 25
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["Steam Deck no enciende", "Steam Deck problemas", "Steam Deck drift", "reinstalar SteamOS"]

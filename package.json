@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
-    "postbuild": "node scripts/build-id.mjs && node scripts/check-anclas.mjs && node scripts/check-metas.mjs",
+    "build": "node scripts/check-contraste.mjs && astro check && astro build",
+    "postbuild": "node scripts/build-id.mjs && node scripts/og-images.mjs && node scripts/csp.mjs && node scripts/check-anclas.mjs && node scripts/check-metas.mjs && node scripts/check-codigo.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:contraste": "node scripts/check-contraste.mjs",
+    "check:codigo": "node scripts/check-codigo.mjs --todo",
+    "audit": "npm audit --audit-level=high"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

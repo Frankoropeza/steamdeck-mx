@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const categoria = z.enum(['comprar', 'configurar', 'accesorios', 'juegos', 'soporte']);
+const categoria = z.enum(['juegos', 'jugar', 'comprar', 'configurar', 'accesorios', 'soporte']);
 
 // Guías: una página Markdown = una guía. `fuentes` con al menos una entrada es la
 // defensa contra contenido fabricado: una guía que afirma algo sin fuente no compila.

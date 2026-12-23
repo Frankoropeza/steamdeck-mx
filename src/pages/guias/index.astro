@@ -4,7 +4,6 @@ import Base from '@/layouts/Base.astro';
 import TarjetaGuia from '@/components/TarjetaGuia.astro';
 import Migas from '@/components/Migas.astro';
 import { categorias, type Categoria } from '@/config/site';
-import { jsonLdBreadcrumbs, jsonLdColeccion } from '@/lib/seo';
 
 const guias = (await getCollection('guias', (g) => !g.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
 const porCategoria = (Object.keys(categorias) as Categoria[]).map((clave) => ({
@@ -20,7 +19,7 @@ const migas = [
 const title = 'Guías de Steam Deck en español | steamdeck.mx';
 const description = 'Todas las guías de Steam Deck para México: comprar, configurar, accesorios, juegos verificados y soporte. Con fecha de revisión y fuentes oficiales.';
 ---
-<Base title={title} description={description} path="/guias/" jsonLd={[jsonLdBreadcrumbs(migas), jsonLdColeccion('Guías de Steam Deck', description, '/guias/')]}>
+<Base title={title} description={description} path="/guias/" tipo="coleccion" migas={migas}>
   <div class="contenedor">
     <Migas migas={migas} />
   </div>

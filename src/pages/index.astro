@@ -3,28 +3,27 @@ import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import TarjetaGuia from '@/components/TarjetaGuia.astro';
 import { site, categorias } from '@/config/site';
-import { jsonLdWebSite } from '@/lib/seo';
 
 const guias = (await getCollection('guias', (g) => !g.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
 const destacadas = guias.slice(0, 6);
 ---
 <Base
-  title="Steam Deck en México: guías en español | steamdeck.mx"
+  title="Juegos en Steam Deck: guías gaming para México | steamdeck.mx"
   description={site.description}
   path="/"
-  jsonLd={[jsonLdWebSite()]}
+  tipo="inicio"
 >
   <section class="hero">
     <div class="contenedor">
-      <span class="etiqueta">Guías independientes · es-MX</span>
-      <h1>Steam Deck en México, explicada sin rodeos</h1>
+      <span class="etiqueta">Gaming en Steam Deck · guías independientes · es-MX</span>
+      <h1>Jugar en Steam Deck, explicado sin rodeos</h1>
       <p>
-        Qué modelo conviene, cómo conseguirla desde México, qué hacer el primer día y cómo resolver
-        lo que falla. Guías revisadas, con fuentes oficiales y sin enlaces de afiliados.
+        Qué jugar, cómo exprimir cada partida (rendimiento, batería, controles, TV) y cómo conseguir
+        la consola y los juegos desde México. Guías revisadas, con fuentes oficiales y sin afiliados.
       </p>
       <div class="acciones">
-        <a class="boton boton-primario" href="/guias/comprar-steam-deck-en-mexico/">Comprar Steam Deck en México</a>
-        <a class="boton boton-secundario" href="/guias/">Guías de Steam Deck</a>
+        <a class="boton boton-primario" href="/guias/juegos-verificados-para-empezar/">Juegos verificados para empezar</a>
+        <a class="boton boton-secundario" href="/guias/ajustes-de-rendimiento-y-bateria/">Ajustes de rendimiento y batería</a>
       </div>
     </div>
   </section>
@@ -32,7 +31,7 @@ const destacadas = guias.slice(0, 6);
   <section class="seccion" aria-labelledby="temas">
     <div class="contenedor">
       <h2 id="temas">Temas</h2>
-      <p class="intro">Cinco rutas, de la compra al soporte. Cada guía dice cuándo se revisó y qué datos debes comprobar por tu cuenta.</p>
+      <p class="intro">Seis rutas, de qué jugar al soporte. Cada guía dice cuándo se revisó y qué datos debes comprobar por tu cuenta.</p>
       <ul class="categorias">
         {Object.entries(categorias).map(([clave, c]) => (
           <li>
@@ -46,7 +45,7 @@ const destacadas = guias.slice(0, 6);
 
   <section class="seccion seccion-alt" aria-labelledby="destacadas">
     <div class="contenedor">
-      <h2 id="destacadas">Guías para empezar</h2>
+      <h2 id="destacadas">Guías de juegos para empezar</h2>
       <ul class="rejilla">
         {destacadas.map((g) => <TarjetaGuia guia={g} />)}
       </ul>
@@ -57,9 +56,9 @@ const destacadas = guias.slice(0, 6);
     <div class="contenedor texto">
       <h2 id="como">Cómo trabajamos estas guías</h2>
       <p>
-        Partimos de la documentación oficial de Valve y de lo que se puede comprobar en una consola real.
-        Lo que cambia con el tiempo (disponibilidad, precios, versiones de SteamOS) no lo damos por hecho:
-        cada guía lista qué debes verificar antes de decidir.
+        Partimos de la documentación oficial de Valve, de las fichas de cada juego en Steam y de lo que se puede
+        comprobar en una consola real. Lo que cambia con el tiempo (compatibilidad de un juego, precios, versiones
+        de SteamOS) no lo damos por hecho: cada guía lista qué debes verificar antes de decidir.
       </p>
       <p class="aviso-marcas">{site.avisoMarcas}</p>
     </div>

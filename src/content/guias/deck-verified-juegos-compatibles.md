@@ -2,7 +2,7 @@
 title: "Deck Verified: qué juegos funcionan en Steam Deck"
 description: "Qué significan Verificado, Jugable, No compatible y Desconocido en Steam Deck, cómo filtrar biblioteca y tienda, y qué revisar en un juego Jugable."
 categoria: juegos
-orden: 6
+orden: 9
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["Deck Verified", "juegos compatibles Steam Deck", "Steam Deck juegos verificados", "Proton Steam Deck"]

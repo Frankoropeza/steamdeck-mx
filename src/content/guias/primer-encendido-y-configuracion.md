@@ -2,7 +2,7 @@
 title: "Primer encendido de Steam Deck: configuración paso a paso"
 description: "Qué hacer al encender una Steam Deck por primera vez: idioma español, Wi-Fi, cuenta y Steam Guard, actualización, modo escritorio y ajustes del primer día."
 categoria: configurar
-orden: 3
+orden: 22
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["configurar Steam Deck", "Steam Deck primer encendido", "Steam Deck en español", "Steam Deck modo escritorio"]

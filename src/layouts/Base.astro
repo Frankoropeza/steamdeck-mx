@@ -1,7 +1,9 @@
 ---
+// Capa única de metadatos (ASTRO-004): ninguna página escribe <meta> a mano.
 import '@/styles/global.css';
 import { site } from '@/config/site';
-import { fitTitle, fitDescription, urlAbsoluta } from '@/lib/seo';
+import { fitTitle, fitDescription, urlAbsoluta, slugOg, grafo, jsonLdSeguro } from '@/lib/seo';
+import type { Miga, Faq, TipoPagina, ArticuloMeta } from '@/lib/seo';
 import Encabezado from '@/components/Encabezado.astro';
 import Pie from '@/components/Pie.astro';
 
@@ -10,41 +12,60 @@ interface Props {
   description: string;
   /** Ruta canónica con barra final, p. ej. «/guias/comprar-steam-deck-en-mexico/». */
   path: string;
-  tipo?: 'website' | 'article';
-  jsonLd?: Array<Record<string, unknown>>;
+  tipo?: TipoPagina;
+  migas?: readonly Miga[];
+  articulo?: ArticuloMeta;
+  faqs?: readonly Faq[];
   noindex?: boolean;
-  publicado?: Date;
-  actualizado?: Date;
 }
 
-const { title, description, path, tipo = 'website', jsonLd = [], noindex = false, publicado, actualizado } = Astro.props;
+const { title, description, path, tipo = 'pagina', migas, articulo, faqs, noindex = false } = Astro.props;
 const titulo = fitTitle(title);
 const desc = fitDescription(description);
 const canonical = urlAbsoluta(path);
+const imagen = urlAbsoluta(`/og/${slugOg(path)}.png`);
+const ogType = tipo === 'articulo' ? 'article' : 'website';
+const robots = noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+const ld = jsonLdSeguro(grafo({ tipo, path, titulo, descripcion: desc, imagen, migas, articulo, faqs }));
 ---
 <!doctype html>
-<html lang={site.lang}>
+<html lang={site.lang} dir="ltr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
     <title>{titulo}</title>
     <meta name="description" content={desc} />
-    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#14161c" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content={robots} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="es-MX" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title={`Guías de ${site.name}`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content={tipo} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    {tipo === 'article' && publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
-    {tipo === 'article' && actualizado && <meta property="article:modified_time" content={actualizado.toISOString()} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titulo} />
+    {articulo && <meta property="article:published_time" content={articulo.publicado.toISOString()} />}
+    {articulo?.actualizado && <meta property="article:modified_time" content={articulo.actualizado.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={desc} />
-    {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    <meta name="twitter:image" content={imagen} />
+    <meta name="twitter:image:alt" content={titulo} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#14161c" />
+    <script type="application/ld+json" set:html={ld} />
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>

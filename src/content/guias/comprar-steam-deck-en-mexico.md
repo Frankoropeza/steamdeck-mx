@@ -2,7 +2,7 @@
 title: "Comprar Steam Deck en México: vías, importación y garantía"
 description: "Cómo conseguir una Steam Deck desde México cuando Valve no la vende aquí: vías de compra, qué revisar al importar, garantía y qué comprobar antes de pagar."
 categoria: comprar
-orden: 1
+orden: 20
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["comprar Steam Deck México", "Steam Deck importación", "Steam Deck garantía México", "dónde comprar Steam Deck"]

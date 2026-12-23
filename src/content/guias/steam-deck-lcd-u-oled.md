@@ -2,7 +2,7 @@
 title: "Steam Deck LCD u OLED: diferencias que importan al elegir"
 description: "Comparación de Steam Deck LCD y OLED: pantalla, batería, peso, Wi-Fi y almacenamiento. Qué cambia de verdad en el uso diario, con fuentes oficiales."
 categoria: comprar
-orden: 2
+orden: 21
 pubDate: 2026-12-23
 revisado: 2026-12-23
 keywords: ["Steam Deck LCD vs OLED", "Steam Deck OLED diferencias", "qué Steam Deck comprar", "Steam Deck 1 TB"]

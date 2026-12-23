@@ -2,7 +2,6 @@
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
 import { site } from '@/config/site';
-import { jsonLdBreadcrumbs } from '@/lib/seo';
 
 const migas = [
   { nombre: 'Inicio', href: '/' },
@@ -13,7 +12,7 @@ const migas = [
   title="Aviso legal y de privacidad | steamdeck.mx"
   description="Aviso legal de steamdeck.mx: marcas de terceros, alcance de las guías, ausencia de rastreadores y cookies, y responsabilidad sobre la información publicada."
   path="/aviso-legal/"
-  jsonLd={[jsonLdBreadcrumbs(migas)]}
+  migas={migas}
 >
   <div class="contenedor">
     <Migas migas={migas} />
