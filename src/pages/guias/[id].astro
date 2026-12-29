@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import Migas from '@/components/Migas.astro';
+import Foto from '@/components/Foto.astro';
+import { FOTO_TEMA } from '@/data/fotos';
 import Faq from '@/components/Faq.astro';
 import TarjetaGuia from '@/components/TarjetaGuia.astro';
 import { site, categorias } from '@/config/site';
@@ -20,11 +21,17 @@ const cat = categorias[d.categoria];
 const secciones = headings.filter((h) => h.depth === 2);
 
 const todas = (await getCollection('guias', (g) => !g.data.borrador && g.id !== guia.id)).sort((a, b) => a.data.orden - b.data.orden);
+const mismas = todas.filter((g) => g.data.categoria === d.categoria);
 const relacionadas = [
   ...todas.filter((g) => g.data.categoria === d.categoria),
   ...todas.filter((g) => g.data.categoria !== d.categoria)
 ].slice(0, 3);
 
+const cierre = {
+  titulo: 'Sigue con otra guía',
+  texto: 'Todas en español, con fuentes oficiales y sin enlaces de afiliados.',
+  enlaces: [{ href: `/guias/#${d.categoria}`, texto: cat.ancla }, { href: '/guias/', texto: 'Índice de guías' }]
+};
 const migas = [
   { nombre: 'Inicio', href: '/' },
   { nombre: 'Guías', href: '/guias/' },
@@ -40,13 +47,12 @@ const fmt = (f: Date) => f.toLocaleDateString('es-MX', { year: 'numeric', month:
   migas={migas}
   articulo={{ publicado: d.pubDate, actualizado: d.updatedDate, seccion: cat.nombre, keywords: d.keywords }}
   faqs={d.faqs}
+  cierre={cierre}
 >
-  <div class="contenedor">
-    <Migas migas={migas} />
-  </div>
   <article class="articulo">
-    <header class="cabecera-articulo">
+    <header class="cabecera-articulo cabecera-articulo--foto">
       <div class="contenedor">
+      <div>
         <span class="cat">{cat.nombre}</span>
         <h1>{d.title}</h1>
         <p class="resumen texto">{d.description}</p>
@@ -57,18 +63,12 @@ const fmt = (f: Date) => f.toLocaleDateString('es-MX', { year: 'numeric', month:
           <span><a href={`/guias/${guia.id}.md`}>Guía en Markdown</a></span>
         </p>
       </div>
+      <Foto foto={FOTO_TEMA[d.categoria]} tamanos="(min-width: 62rem) 520px, 100vw" primera />
+      </div>
     </header>
 
-    <div class="contenedor texto cuerpo-articulo">
-      {secciones.length > 1 && (
-        <nav class="indice" aria-labelledby="indice-titulo">
-          <p id="indice-titulo"><strong>En esta guía</strong></p>
-          <ol>
-            {secciones.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-          </ol>
-        </nav>
-      )}
-
+    <div class="contenedor dos cuerpo-articulo">
+      <div class="texto">
       <Content />
 
       {d.verificar.length > 0 && (
@@ -92,6 +92,12 @@ const fmt = (f: Date) => f.toLocaleDateString('es-MX', { year: 'numeric', month:
       <Faq faqs={d.faqs} />
 
       <p class="aviso-marcas">{site.avisoMarcas}</p>
+      </div>
+      <aside class="lado" aria-label="Contenido de la guía">
+        {secciones.length > 1 && <><h2>En esta guía</h2><ul>{secciones.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></>}
+        <h2>{mismas.length ? cat.ancla : 'Otras guías'}</h2>
+        <ul>{(mismas.length ? mismas : relacionadas).map((g) => <li><a href={`/guias/${g.id}/`}>{anclaDe(g.data.title)}</a></li>)}</ul>
+      </aside>
     </div>
   </article>
 

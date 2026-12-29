@@ -1,15 +1,17 @@
 ---
-interface Props { faqs: ReadonlyArray<{ pregunta: string; respuesta: string }> }
-const { faqs } = Astro.props;
+interface Props { faqs: ReadonlyArray<{ pregunta: string; respuesta: string }>; titulo?: string; ancha?: boolean }
+const { faqs, titulo = 'Preguntas frecuentes', ancha = false } = Astro.props;
 ---
 {faqs.length > 0 && (
-  <section class="faq texto" aria-labelledby="faq-titulo">
-    <h2 id="faq-titulo">Preguntas frecuentes</h2>
-    {faqs.map((f) => (
-      <details>
-        <summary>{f.pregunta}</summary>
-        <p>{f.respuesta}</p>
-      </details>
-    ))}
+  <section class:list={['faq', ancha ? 'faq--ancha' : 'texto']} aria-labelledby="faq-titulo">
+    <h2 id="faq-titulo">{titulo}</h2>
+    <div class:list={[ancha && 'faq-lista']}>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.pregunta}</summary>
+          <p>{f.respuesta}</p>
+        </details>
+      ))}
+    </div>
   </section>
 )}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/check-contraste.mjs && astro check && astro build",
-    "postbuild": "node scripts/build-id.mjs && node scripts/og-images.mjs && node scripts/csp.mjs && node scripts/check-anclas.mjs && node scripts/check-metas.mjs && node scripts/check-codigo.mjs",
+    "postbuild": "node scripts/build-id.mjs && node scripts/og-images.mjs && node scripts/csp.mjs && node scripts/check-anclas.mjs && node scripts/check-metas.mjs && node scripts/check-codigo.mjs && node scripts/check-ids.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "check:contraste": "node scripts/check-contraste.mjs",

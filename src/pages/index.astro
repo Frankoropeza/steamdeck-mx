@@ -1,30 +1,44 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import Foto from '@/components/Foto.astro';
+import Faq from '@/components/Faq.astro';
 import TarjetaGuia from '@/components/TarjetaGuia.astro';
-import { site, categorias } from '@/config/site';
+import { site } from '@/config/site';
+import { FOTO_TEMA } from '@/data/fotos';
+import { MEXICO, PREGUNTAS_PORTADA, PROCESO, RAZONES, SITUACIONES } from '@/data/portada';
+import { anclaDe } from '@/lib/anclas';
+import { guiasPorTema, guiasPublicadas, rutaDe } from '@/lib/guias';
 
-const guias = (await getCollection('guias', (g) => !g.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
-const destacadas = guias.slice(0, 6);
+const temas = await guiasPorTema();
+const destacadas = (await guiasPublicadas()).slice(0, 6);
+const cierre = {
+  titulo: '¿Qué jugamos primero?',
+  texto: 'Una selección de juegos que funcionan sin ajustes y el índice completo para resolver lo demás.',
+  enlaces: [{ href: '/guias/juegos-verificados-para-empezar/', texto: 'Juegos verificados para empezar' }, { href: '/guias/', texto: 'Índice de guías' }]
+};
 ---
 <Base
   title="Juegos en Steam Deck: guías gaming para México | steamdeck.mx"
   description={site.description}
   path="/"
   tipo="inicio"
+  faqs={PREGUNTAS_PORTADA}
+  cierre={cierre}
 >
   <section class="hero">
     <div class="contenedor">
-      <span class="etiqueta">Gaming en Steam Deck · guías independientes · es-MX</span>
-      <h1>Jugar en Steam Deck, explicado sin rodeos</h1>
-      <p>
+      <div>
+        <h1>Jugar en Steam Deck, explicado sin rodeos</h1>
+        <p>
         Qué jugar, cómo exprimir cada partida (rendimiento, batería, controles, TV) y cómo conseguir
         la consola y los juegos desde México. Guías revisadas, con fuentes oficiales y sin afiliados.
       </p>
-      <div class="acciones">
-        <a class="boton boton-primario" href="/guias/juegos-verificados-para-empezar/">Juegos verificados para empezar</a>
-        <a class="boton boton-secundario" href="/guias/ajustes-de-rendimiento-y-bateria/">Ajustes de rendimiento y batería</a>
+        <div class="acciones">
+          <a class="boton boton-primario" href="/guias/juegos-verificados-para-empezar/">Juegos verificados para empezar</a>
+          <a class="boton boton-secundario" href="/guias/ajustes-de-rendimiento-y-bateria/">Ajustes de rendimiento y batería</a>
+        </div>
       </div>
+      <Foto foto="jugar-consola-portatil-sofa" tamanos="(min-width: 62rem) 600px, 100vw" primera />
     </div>
   </section>
 
@@ -32,14 +46,16 @@ const destacadas = guias.slice(0, 6);
     <div class="contenedor">
       <h2 id="temas">Temas</h2>
       <p class="intro">Seis rutas, de qué jugar al soporte. Cada guía dice cuándo se revisó y qué datos debes comprobar por tu cuenta.</p>
-      <ul class="categorias">
-        {Object.entries(categorias).map(([clave, c]) => (
-          <li>
-            <a href={`/guias/#${clave}`}>{c.nombre}</a>
-            <p>{c.descripcion}</p>
-          </li>
+      <div class="reticula reticula--ancha">
+        {temas.map((t) => (
+          <div class="tema">
+            <Foto foto={FOTO_TEMA[t.clave]} tamanos="(min-width: 48rem) 400px, 100vw" decorativa />
+            <h3>{t.nombre}</h3>
+            <p>{t.descripcion}</p>
+            <ul>{t.guias.map((g) => <li><a href={rutaDe(g)}>{anclaDe(g.data.title)}</a></li>)}</ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
@@ -52,15 +68,74 @@ const destacadas = guias.slice(0, 6);
     </div>
   </section>
 
+  <section class="seccion" aria-labelledby="razones">
+    <div class="contenedor">
+      <h2 id="razones">Por qué confiar en estas guías</h2>
+      <div class="reticula">
+        {RAZONES.map((r) => <div class="bloque"><h3>{r.t}</h3><p>{r.d}</p><a href={r.href}>{r.ancla}</a></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alt" aria-labelledby="proceso">
+    <div class="contenedor">
+      <h2 id="proceso">De la caja a la primera partida</h2>
+      <p class="intro">Cuatro pasos, en este orden, para estrenar la consola sin perder la tarde en menús.</p>
+      <div class="reticula pasos">
+        {PROCESO.map((p) => <div class="bloque"><h3>{p.t}</h3><p>{p.d}</p><a href={p.href}>{p.ancla}</a></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="mexico">
+    <div class="contenedor">
+      <h2 id="mexico">Steam Deck desde México</h2>
+      <p class="intro">Los juegos son los mismos que en cualquier país. Cambian la compra de la consola, la moneda de la tienda y el camino de una garantía.</p>
+      <div class="reticula reticula--ancha">
+        {MEXICO.map((m) => <div class="bloque"><h3>{m.t}</h3><p>{m.d}</p><a href={m.href}>{m.ancla}</a></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alt" aria-labelledby="situacion">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="situacion">Juegos en Steam Deck: qué guía necesitas</h2>
+        <p class="texto">Steam Deck corre juegos de PC en una consola portátil. Eso da una biblioteca enorme, pero también significa que no todos los títulos llegan listos para una pantalla de 7 pulgadas y un control. La <a href="/guias/deck-verified-juegos-compatibles/">compatibilidad Deck Verified</a> te dice qué esperar antes de instalar, y los <a href="/guias/generos-que-mejor-funcionan-en-steam-deck/">géneros que mejor funcionan</a> te ayudan a elegir por tipo de partida.</p>
+        <div class="tabla-scroll" role="region" aria-labelledby="tabla-situacion" tabindex="0">
+          <table>
+            <caption id="tabla-situacion">Tu situación y la guía que la resuelve</caption>
+            <thead><tr><th scope="col">Tu situación</th><th scope="col">Qué resuelve</th><th scope="col">Guía</th></tr></thead>
+            <tbody>{SITUACIONES.map(([s, r, href, a]) => <tr><th scope="row">{s}</th><td>{r}</td><td><a href={href}>{a}</a></td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="texto">Si también juegas en computadora, <a href="/guias/remote-play-y-partidas-en-la-nube/">Remote Play y Steam Cloud</a> te dejan seguir la misma partida en los dos equipos. Y si te gusta modificar tus juegos, los <a href="/guias/mods-y-steam-workshop/">mods de Steam Workshop</a> se instalan sin salir de la consola.</p>
+      </div>
+      <aside class="lado" aria-labelledby="lado-titulo">
+        <h2 id="lado-titulo">Antes de comprar</h2>
+        <ul>
+          <li><a href="/guias/steam-deck-lcd-u-oled/">Steam Deck LCD u OLED</a></li>
+          <li><a href="/guias/comprar-steam-deck-en-mexico/">Garantía e importación</a></li>
+          <li><a href="/guias/accesorios-steam-deck/">Accesorios para Steam Deck</a></li>
+          <li><a href="/guias/ofertas-de-steam-desde-mexico/">Precios de juegos en pesos</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
   <section class="seccion" aria-labelledby="como">
-    <div class="contenedor texto">
+    <div class="contenedor">
       <h2 id="como">Cómo trabajamos estas guías</h2>
-      <p>
+      <p class="texto">
         Partimos de la documentación oficial de Valve, de las fichas de cada juego en Steam y de lo que se puede
         comprobar en una consola real. Lo que cambia con el tiempo (compatibilidad de un juego, precios, versiones
         de SteamOS) no lo damos por hecho: cada guía lista qué debes verificar antes de decidir.
       </p>
-      <p class="aviso-marcas">{site.avisoMarcas}</p>
+      <p class="aviso-marcas texto">{site.avisoMarcas}</p>
     </div>
+  </section>
+
+  <section class="seccion seccion-alt" aria-label="Preguntas frecuentes">
+    <div class="contenedor"><Faq faqs={PREGUNTAS_PORTADA} titulo="Preguntas frecuentes sobre Steam Deck" ancha /></div>
   </section>
 </Base>

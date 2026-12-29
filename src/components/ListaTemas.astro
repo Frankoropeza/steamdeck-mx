@@ -1,0 +1,12 @@
+---
+import { guiasPorTema, rutaDe } from '@/lib/guias';
+import { anclaDe } from '@/lib/anclas';
+const temas = await guiasPorTema();
+const actual = Astro.url.pathname;
+---
+{temas.map((t) => (
+  <div>
+    <h2>{t.nombre}</h2>
+    <ul>{t.guias.map((g) => <li><a href={rutaDe(g)} aria-current={actual === rutaDe(g) ? 'page' : undefined}>{anclaDe(g.data.title)}</a></li>)}</ul>
+  </div>
+))}

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Gate de contraste (A11Y-011, WCAG 1.4.3): los pares texto/fondo que usa la
-// hoja se leen de los tokens de src/styles/global.css y deben dar ≥ 4.5:1.
+// hoja se leen de los tokens de src/styles/tokens.css y deben dar ≥ 4.5:1.
 // Nació de un defecto real: el botón primario daba 3.68:1 y la meta 4.49:1.
 import fs from 'node:fs';
 
-const css = fs.readFileSync('src/styles/global.css', 'utf8');
+const css = fs.readFileSync('src/styles/tokens.css', 'utf8');
 const token = (n) => {
   const m = css.match(new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`));
-  if (!m) { console.error(`✗ check-contraste — no encontré --${n} en global.css`); process.exit(1); }
+  if (!m) { console.error(`✗ check-contraste — no encontré --${n} en tokens.css`); process.exit(1); }
   return m[1];
 };
 const lum = (hex) => {
@@ -29,8 +29,11 @@ const PARES = [
   ['acento-oscuro (eyebrow) sobre papel', token('acento-oscuro'), token('papel')],
   ['acento (etiqueta hero) sobre tinta', token('acento'), token('tinta')],
   ['papel sobre tinta (encabezado, pie)', token('papel'), token('tinta')],
-  ['texto del pie #c9ccd6 sobre tinta', '#c9ccd6', token('tinta')],
-  ['legal del pie #9aa0ad sobre tinta', '#9aa0ad', token('tinta')]
+  ['humo sobre tinta (pie)', token('humo'), token('tinta')],
+  ['humo sobre tinta-0 (franja)', token('humo'), token('tinta-0')],
+  ['papel sobre tinta-1 (menú)', token('papel'), token('tinta-1')],
+  ['acento-claro sobre tinta-1 (menú)', token('acento-claro'), token('tinta-1')],
+  ['legal del pie sobre tinta', token('humo-2'), token('tinta')]
 ];
 const fallos = PARES.filter(([, a, b]) => ratio(a, b) < 4.5);
 for (const [n, a, b] of PARES) console.log(`  ${ratio(a, b) >= 4.5 ? '·' : '✗'} ${n}: ${ratio(a, b).toFixed(2)}:1`);

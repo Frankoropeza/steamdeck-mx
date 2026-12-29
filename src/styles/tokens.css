@@ -1,0 +1,27 @@
+/* Tokens de steamdeck.mx: color, medida y tipografía viven solo aquí. */
+:root {
+  --tinta: #14161c;
+  --tinta-2: #3b3f4a;
+  --tinta-3: #616676; /* 5.2:1 sobre papel, 4.7:1 sobre papel-2 (A11Y-011) */
+  --papel: #f6f4ef;
+  --papel-2: #ebe8e0;
+  --linea: #d9d5cb;
+  --acento: #e4572e;        /* solo sobre tinta (4.9:1) y como borde/acento */
+  --acento-oscuro: #b83f1c; /* texto y fondos de botón: 5.6:1 con blanco */
+  --acento-boton-hover: #9c3417;
+  --azul: #2f6690;
+  --ok: #2e7d5b;
+  --tinta-0: #0c0e12;       /* franja superior */
+  --tinta-1: #262a33;       /* paneles del menú */
+  --tinta-4: #4a4f5c;       /* bordes sobre tinta */
+  --humo: #c9ccd6;          /* texto secundario sobre tinta */
+  --humo-2: #9aa0ad;        /* legal sobre tinta */
+  --acento-claro: #ff9a78;  /* rótulos sobre tinta-1 */
+  --ancho: 80rem;
+  --ancho-texto: 46rem;
+  --radio: 0.75rem;
+  --fuente: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-titulo: "Saira", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}

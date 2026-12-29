@@ -1,7 +1,17 @@
 ---
 import { site, categorias } from '@/config/site';
+interface Props { cierre?: { titulo: string; texto: string; enlaces: readonly { href: string; texto: string }[] } }
+const { cierre } = Astro.props;
 const anio = new Date().getFullYear();
 ---
+{cierre && (
+  <section class="cierre" aria-labelledby="cierre-titulo">
+    <div class="contenedor">
+      <div><h2 id="cierre-titulo">{cierre.titulo}</h2><p>{cierre.texto}</p></div>
+      <div class="acciones">{cierre.enlaces.map((e) => <a class="boton" href={e.href}>{e.texto}</a>)}</div>
+    </div>
+  </section>
+)}
 <footer class="pie">
   <div class="contenedor">
     <div class="cols">
@@ -13,7 +23,7 @@ const anio = new Date().getFullYear();
         <p><strong>Guías por tema</strong></p>
         <ul>
           {Object.entries(categorias).map(([clave, c]) => (
-            <li><a href={`/guias/#${clave}`}>{c.nombre}: {c.descripcion.replace(/\.$/, '')}</a></li>
+            <li><a href={`/guias/#${clave}`}>{c.ancla}</a></li>
           ))}
         </ul>
       </div>

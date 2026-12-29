@@ -1,7 +1,8 @@
 ---
 import { site, navegacion } from '@/config/site';
+import ListaTemas from '@/components/ListaTemas.astro';
 const actual = Astro.url.pathname;
-const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+const activo = (href: string) => actual === href;
 ---
 <header class="encabezado">
   <div class="contenedor">
@@ -16,9 +17,33 @@ const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsW
       <span>{site.name}</span>
     </a>
     <nav class="nav" aria-label="Principal">
-      {navegacion.map((n) => (
-        <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a>
-      ))}
+      <button type="button" popovertarget="panel-guias">Guías por tema</button>
+      {navegacion.map((n) => <a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a>)}
     </nav>
+    <button class="boton-menu" type="button" popovertarget="menu-movil">
+      <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2" /></svg>
+      Menú
+    </button>
   </div>
 </header>
+<div class="panel" id="panel-guias" popover>
+  <nav class="contenedor" aria-label="Guías por tema">
+    <div class="panel__in"><ListaTemas /></div>
+    <a href="/guias/">Índice de guías de Steam Deck</a>
+  </nav>
+</div>
+<div class="movil" id="menu-movil" popover>
+  <div class="movil__cab">
+    <p>Menú</p>
+    <button class="boton-menu" type="button" popovertarget="menu-movil" popovertargetaction="hide">Cerrar</button>
+  </div>
+  <nav aria-label="Menú del sitio">
+    <ListaTemas />
+    <h2>Sitio</h2>
+    <ul>
+      <li><a href="/guias/">Índice de guías de Steam Deck</a></li>
+      <li><a href="/acerca/">Acerca del sitio</a></li>
+      <li><a href="/aviso-legal/">Aviso legal y de privacidad</a></li>
+    </ul>
+  </nav>
+</div>

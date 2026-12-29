@@ -1,14 +1,23 @@
 ---
+import Consola from '@/components/Consola.astro';
 import Base from '@/layouts/Base.astro';
+import { anclaDe } from '@/lib/anclas';
+import { guiasPorTema, rutaDe } from '@/lib/guias';
+const temas = await guiasPorTema();
 ---
 <Base title="Página no encontrada | steamdeck.mx" description="La dirección que buscas no existe en steamdeck.mx. Las guías de Steam Deck en español siguen disponibles desde el índice de guías." path="/404/" noindex>
   <section class="cabecera-articulo">
     <div class="contenedor">
+      <div class="mini"><Consola /></div>
       <h1>Esa página no existe</h1>
       <p class="resumen texto">Puede que el enlace esté mal escrito o que la guía haya cambiado de dirección.</p>
       <div class="acciones">
         <a class="boton boton-primario" href="/guias/">Guías de Steam Deck</a>
         <a class="boton boton-secundario boton-tinta" href="/">Inicio de steamdeck.mx</a>
+      </div>
+      <h2>Guías por tema</h2>
+      <div class="reticula reticula--ancha">
+        {temas.map((t) => <div class="tema"><h3>{t.nombre}</h3><ul>{t.guias.map((g) => <li><a href={rutaDe(g)}>{anclaDe(g.data.title)}</a></li>)}</ul></div>)}
       </div>
     </div>
   </section>

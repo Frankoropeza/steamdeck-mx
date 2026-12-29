@@ -1,16 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import TarjetaGuia from '@/components/TarjetaGuia.astro';
-import Migas from '@/components/Migas.astro';
-import { categorias, type Categoria } from '@/config/site';
+import Faq from '@/components/Faq.astro';
+import { PREGUNTAS_GUIAS } from '@/data/portada';
+import { guiasPorTema } from '@/lib/guias';
 
-const guias = (await getCollection('guias', (g) => !g.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
-const porCategoria = (Object.keys(categorias) as Categoria[]).map((clave) => ({
-  clave,
-  ...categorias[clave],
-  guias: guias.filter((g) => g.data.categoria === clave)
-})).filter((c) => c.guias.length > 0);
+const porCategoria = await guiasPorTema();
+const cierre = {
+  titulo: '¿Estrenas consola?',
+  texto: 'Déjala configurada y elige un primer juego que funcione sin ajustes.',
+  enlaces: [{ href: '/guias/primer-encendido-y-configuracion/', texto: 'Primer encendido de Steam Deck' }, { href: '/guias/juegos-verificados-para-empezar/', texto: 'Juegos verificados' }]
+};
 
 const migas = [
   { nombre: 'Inicio', href: '/' },
@@ -19,14 +19,12 @@ const migas = [
 const title = 'Guías de Steam Deck en español | steamdeck.mx';
 const description = 'Todas las guías de Steam Deck para México: comprar, configurar, accesorios, juegos verificados y soporte. Con fecha de revisión y fuentes oficiales.';
 ---
-<Base title={title} description={description} path="/guias/" tipo="coleccion" migas={migas}>
-  <div class="contenedor">
-    <Migas migas={migas} />
-  </div>
+<Base title={title} description={description} path="/guias/" tipo="coleccion" migas={migas} faqs={PREGUNTAS_GUIAS} cierre={cierre}>
   <section class="cabecera-articulo">
     <div class="contenedor">
       <h1>Guías de Steam Deck</h1>
       <p class="resumen texto">Ordenadas por tema. Cada una dice cuándo se revisó por última vez y qué datos debes comprobar antes de actuar.</p>
+      <nav class="indice" aria-label="Temas de las guías"><ul>{porCategoria.map((c) => <li><a href={`#${c.clave}`}>{c.nombre}</a></li>)}</ul></nav>
     </div>
   </section>
   {porCategoria.map((c) => (
@@ -40,4 +38,7 @@ const description = 'Todas las guías de Steam Deck para México: comprar, confi
       </div>
     </section>
   ))}
+  <section class="seccion seccion-alt" aria-label="Preguntas frecuentes">
+    <div class="contenedor"><Faq faqs={PREGUNTAS_GUIAS} titulo="Preguntas frecuentes sobre las guías" ancha /></div>
+  </section>
 </Base>

@@ -1,12 +1,18 @@
 ---
 // Capa única de metadatos (ASTRO-004): ninguna página escribe <meta> a mano.
+import '@/styles/tokens.css';
 import '@/styles/global.css';
+import '@/styles/layout.css';
+import letra from '@/assets/fonts/saira-semi-condensed-latin-700-normal.woff2?url';
 import { site } from '@/config/site';
 import { fitTitle, fitDescription, urlAbsoluta, slugOg, grafo, jsonLdSeguro } from '@/lib/seo';
 import type { Miga, Faq, TipoPagina, ArticuloMeta } from '@/lib/seo';
+import Barra from '@/components/Barra.astro';
+import Migas from '@/components/Migas.astro';
 import Encabezado from '@/components/Encabezado.astro';
 import Pie from '@/components/Pie.astro';
 
+type Cierre = { titulo: string; texto: string; enlaces: readonly { href: string; texto: string }[] };
 interface Props {
   title: string;
   description: string;
@@ -17,9 +23,11 @@ interface Props {
   articulo?: ArticuloMeta;
   faqs?: readonly Faq[];
   noindex?: boolean;
+  /** Destinos de la banda de cierre; no debe enlazar a la página donde se muestra. */
+  cierre?: Cierre;
 }
 
-const { title, description, path, tipo = 'pagina', migas, articulo, faqs, noindex = false } = Astro.props;
+const { title, description, path, tipo = 'pagina', migas, articulo, faqs, noindex = false, cierre } = Astro.props;
 const titulo = fitTitle(title);
 const desc = fitDescription(description);
 const canonical = urlAbsoluta(path);
@@ -60,6 +68,7 @@ const ld = jsonLdSeguro(grafo({ tipo, path, titulo, descripcion: desc, imagen, m
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={imagen} />
     <meta name="twitter:image:alt" content={titulo} />
+    <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -69,10 +78,12 @@ const ld = jsonLdSeguro(grafo({ tipo, path, titulo, descripcion: desc, imagen, m
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
+    <Barra />
     <Encabezado />
+    {migas && migas.length > 1 && <div class="migas-banda"><div class="contenedor"><Migas migas={[...migas]} /></div></div>}
     <main id="contenido">
       <slot />
     </main>
-    <Pie />
+    <Pie cierre={cierre} />
   </body>
 </html>
