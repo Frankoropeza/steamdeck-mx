@@ -30,13 +30,13 @@ export const SITUACIONES = [
 ] as const;
 
 export const PREGUNTAS_PORTADA = [
-  { pregunta: '¿Qué es Steam Deck?', respuesta: 'Es una consola portátil de Valve que corre tu biblioteca de Steam. Usa SteamOS, un sistema basado en Linux, y trae los controles integrados. También se conecta a una televisión o a un monitor con un hub USB-C.' },
+  { pregunta: '¿Qué es Steam Deck?', respuesta: 'Es una consola portátil de Valve que corre los juegos compatibles de tu biblioteca de Steam. Usa SteamOS, un sistema basado en Linux, y trae los controles integrados. También se conecta a una televisión o a un monitor con un hub USB-C.' },
   { pregunta: '¿Se vende oficialmente en México?', respuesta: 'A la fecha de revisión de nuestra guía de compra, México no aparecía entre los países con venta oficial. La lista ha crecido con los años, así que revísala en steamdeck.com antes de buscar otra vía.' },
   { pregunta: '¿Necesito comprar otra vez los juegos que tengo en la PC?', respuesta: 'No. Es la misma cuenta y la misma biblioteca de Steam. Inicias sesión, descargas el juego en la consola y, si el título usa Steam Cloud, continúas la partida que dejaste en la computadora.' },
   { pregunta: '¿Cómo sé si un juego funciona bien en Steam Deck?', respuesta: 'La ficha de cada juego en Steam muestra su compatibilidad: Verificado, Jugable, No compatible o Desconocido. Un Verificado funciona sin ajustes; un Jugable puede pedir algún cambio en texto o controles.' },
   { pregunta: '¿Conviene la versión LCD o la OLED?', respuesta: 'Rinden igual en los juegos. La OLED tiene mejor pantalla, más batería y Wi-Fi 6E; la LCD es el punto de entrada. Si juegas mucho tiempo lejos de un enchufe, la diferencia de batería se nota más que la de almacenamiento.' },
   { pregunta: '¿Se puede jugar sin internet?', respuesta: 'Sí, en los títulos que lo permiten y después de haber configurado la consola con conexión. Antes de salir, abre el juego una vez en línea para que descargue lo que falta y sincronice la partida.' },
-  { pregunta: '¿Qué accesorio compro primero?', respuesta: 'Un protector de pantalla: cuesta poco y cuida la pieza más cara de reemplazar. Después, una microSD si te falta espacio. El cargador y el estuche ya vienen en la caja, y el hub o dock solo hace falta para jugar en la televisión.' },
+  { pregunta: '¿Qué accesorio compro primero?', respuesta: 'Un protector de pantalla: cuesta poco y ayuda a evitar rayones. Después, una microSD si te falta espacio. El cargador y el estuche ya vienen en la caja, y el hub o dock solo hace falta para jugar en la televisión.' },
   { pregunta: '¿steamdeck.mx vende consolas o es de Valve?', respuesta: 'Ninguna de las dos. Es un sitio editorial independiente con guías en español para México. No vende equipos, no usa enlaces de afiliados y no está afiliado a Valve Corporation.' },
 ];
 

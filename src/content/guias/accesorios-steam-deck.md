@@ -37,7 +37,7 @@ Es la forma más sencilla de ampliar el almacenamiento sin abrir la consola. La 
 
 ### Protector de pantalla
 
-Vidrio templado o película, lo que prefieras. Lo importante es que esté cortado para el modelo correcto: la LCD y la OLED tienen pantallas de tamaño distinto y los protectores no son intercambiables.
+Vidrio templado o película, lo que prefieras. Lo importante es que esté cortado para el modelo correcto: la LCD y la OLED tienen pantallas de tamaño distinto. Revisa las medidas y la lista de modelos compatibles del protector antes de comprarlo.
 
 ### Dock o hub USB-C
 

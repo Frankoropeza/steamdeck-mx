@@ -38,11 +38,11 @@ Fija el máximo de cuadros que el juego dibuja. Menos cuadros, menos consumo y m
 - **40**: el punto dulce para acción y mundos abiertos. Se siente fluido y ahorra mucho frente a 60.
 - **30**: juegos muy exigentes. Es estable, aunque menos suave.
 
-En la OLED, la pantalla puede ir hasta 90 Hz; combinar 45 cuadros con 90 Hz da una fluidez mejor que 40 a 80 Hz, por la sincronía exacta.
+En la OLED, la pantalla puede ir hasta 90 Hz. Con 45 cuadros a 90 Hz o 40 a 80 Hz, cada cuadro se muestra dos veces; la primera opción se ve un poco más fluida y la segunda gasta algo menos.
 
 ### Frecuencia de la pantalla
 
-Ajusta la tasa de refresco. Lo ideal es que sea múltiplo del límite de cuadros: 60 Hz para 30 o 60 cuadros, 80 Hz para 40, 90 Hz para 45 (solo OLED). Así cada cuadro se muestra el mismo tiempo y el movimiento se ve uniforme.
+Ajusta la tasa de refresco. Lo ideal es que sea múltiplo del límite de cuadros: 60 Hz para 30 o 60 cuadros, 40 Hz para 40 en la LCD, y 80 Hz para 40 o 90 Hz para 45 en la OLED. Así cada cuadro se muestra el mismo tiempo y el movimiento se ve uniforme.
 
 ### Límite de TDP
 
@@ -65,7 +65,7 @@ El panel tiene niveles de superposición, del 0 al 4. El nivel 1 muestra solo lo
 | Tipo de juego | Cuadros | Pantalla | TDP | Escalado |
 |---|---|---|---|---|
 | 2D, cartas, indies | 60 | 60 Hz | 5 a 7 W | Nativo |
-| Acción y RPG medianos | 40 | 80 Hz (OLED) / 60 Hz (LCD) | 8 a 10 W | Nativo |
+| Acción y RPG medianos | 40 | 80 Hz (OLED) / 40 Hz (LCD) | 8 a 10 W | Nativo |
 | Mundo abierto exigente | 30 | 60 Hz | Automático | FSR si bajas resolución |
 | Jugando conectada al cargador | Sin límite extra | Máxima | Automático | Nativo |
 
